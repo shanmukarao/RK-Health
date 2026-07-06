@@ -1,0 +1,76 @@
+/* Medication Specific Styles */
+
+.med-card {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.med-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.med-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark-color);
+}
+
+.med-patient {
+  font-size: 0.85rem;
+  color: var(--gray-muted);
+  margin-top: 0.25rem;
+}
+
+.med-dosage {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.med-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem 0;
+  font-size: 0.85rem;
+  color: var(--gray-muted);
+}
+
+.med-details-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.med-details-item:last-child {
+  border-bottom: none;
+}
+
+.med-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--gray-muted);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--border-color);
+}
+
+.progress-bar {
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+}

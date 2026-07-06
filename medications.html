@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medications - RK Health</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Global Stylesheet -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <!-- Medication Specific Stylesheet -->
+  <link href="assets/css/medication.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Sidebar injected dynamically by config.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content Area -->
+    <div class="app-content">
+      <header class="content-header">
+        <div class="d-flex align-items-center gap-3">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2 class="page-title">Medication Management</h2>
+        </div>
+        <button class="btn btn-primary d-flex align-items-center gap-2 shadow-sm" id="btn-add-medication">
+          <i class="fa-solid fa-pills"></i> Add Medication Record
+        </button>
+      </header>
+
+      <!-- Search & Filters -->
+      <div class="card glass-card border-0 p-3 mb-4 fade-in-up">
+        <div class="row g-3">
+          <div class="col-md-7">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0 text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input type="text" id="search-input" class="form-control border-start-0" placeholder="Search by patient, medicine name...">
+            </div>
+          </div>
+          <div class="col-md-5">
+            <select id="filter-status" class="form-select">
+              <option value="all">All Prescription Statuses</option>
+              <option value="active">Active Course</option>
+              <option value="completed">Course Completed</option>
+              <option value="paused">Paused Course</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medications Grid -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 fade-in-up" id="medications-grid" style="animation-delay: 0.1s;">
+        <!-- Injected dynamically by medication.js -->
+        <div class="col-12 text-center text-secondary py-5">
+          Loading medication trackers...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Medication Modal -->
+  <div class="modal fade" id="medicationModal" tabindex="-1" aria-labelledby="medicationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+        <div class="modal-header border-bottom-0 pb-0 pt-4 px-4">
+          <h5 class="modal-title fw-bold text-dark" id="medicationModalLabel">Add Medication Record</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="medication-form" class="needs-validation" novalidate>
+            <!-- Hidden ID -->
+            <input type="hidden" id="medication-id">
+
+            <!-- Patient Name -->
+            <div class="mb-3">
+              <label for="form-patient" class="form-label small fw-bold text-secondary">Patient Name</label>
+              <input type="text" id="form-patient" class="form-control" placeholder="e.g. Eleanor Vance" required>
+              <div class="invalid-feedback">Enter the patient's name.</div>
+            </div>
+
+            <!-- Medicine Name -->
+            <div class="mb-3">
+              <label for="form-drug" class="form-label small fw-bold text-secondary">Medicine Name</label>
+              <input type="text" id="form-drug" class="form-control" placeholder="e.g. Atorvastatin" required>
+              <div class="invalid-feedback">Enter the medicine name.</div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <!-- Dosage -->
+              <div class="col-6">
+                <label for="form-dosage" class="form-label small fw-bold text-secondary">Dosage Amount</label>
+                <input type="text" id="form-dosage" class="form-control" placeholder="e.g. 20mg / 1 tablet" required>
+                <div class="invalid-feedback">Specify the dosage.</div>
+              </div>
+              <!-- Frequency -->
+              <div class="col-6">
+                <label for="form-frequency" class="form-label small fw-bold text-secondary">Frequency</label>
+                <input type="text" id="form-frequency" class="form-control" placeholder="e.g. Once daily" required>
+                <div class="invalid-feedback">Specify the frequency.</div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <!-- Start Date -->
+              <div class="col-6">
+                <label for="form-start-date" class="form-label small fw-bold text-secondary">Start Date</label>
+                <input type="date" id="form-start-date" class="form-control" required>
+                <div class="invalid-feedback">Choose start date.</div>
+              </div>
+              <!-- End Date -->
+              <div class="col-6">
+                <label for="form-end-date" class="form-label small fw-bold text-secondary">End Date</label>
+                <input type="date" id="form-end-date" class="form-control" required>
+                <div class="invalid-feedback">Choose end date.</div>
+              </div>
+            </div>
+
+            <!-- Status -->
+            <div class="mb-3">
+              <label for="form-status" class="form-label small fw-bold text-secondary">Prescription Status</label>
+              <select id="form-status" class="form-select" required>
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Paused">Paused</option>
+              </select>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-outline-secondary border-0" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary px-4" id="btn-save-submit">Save Medication</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+        <div class="modal-body p-4 text-center">
+          <i class="fa-solid fa-triangle-exclamation text-danger fs-1 mb-3"></i>
+          <h5 class="fw-bold mb-2">Delete Medication Record?</h5>
+          <p class="text-secondary small mb-4">This action will delete the medicine registry entry permanently.</p>
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">Keep Record</button>
+            <button type="button" class="btn btn-danger btn-sm px-3" id="btn-confirm-delete-action">Delete Record</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Global Config -->
+  <script src="assets/js/config.js"></script>
+  <!-- API Communications -->
+  <script src="assets/js/api.js"></script>
+  <!-- Medication Module logic -->
+  <script src="assets/js/medication.js"></script>
+</body>
+</html>

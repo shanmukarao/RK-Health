@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - RK Health</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Global Stylesheet -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Sidebar injected dynamically by config.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content Area -->
+    <div class="app-content">
+      <header class="content-header">
+        <div class="d-flex align-items-center gap-3">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2 class="page-title">Application Settings</h2>
+        </div>
+      </header>
+
+      <div class="row g-4 fade-in-up">
+        <!-- Profile Config -->
+        <div class="col-lg-6">
+          <div class="card glass-card border-0 p-4 h-100 shadow-sm">
+            <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-user-md text-primary me-2"></i>Practitioner Profile</h3>
+            <p class="text-secondary small mb-4">Update the default clinician profile used in authorizations, printable reports, and signature stamps.</p>
+            
+            <form id="profile-form">
+              <div class="mb-3">
+                <label for="profile-name" class="form-label small fw-bold text-secondary">Clinician Full Name</label>
+                <input type="text" id="profile-name" class="form-control" placeholder="e.g. Dr. Shanmuka Rao" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="profile-title" class="form-label small fw-bold text-secondary">Clinical Title</label>
+                <input type="text" id="profile-title" class="form-control" placeholder="e.g. Chief Medical Officer" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="profile-license" class="form-label small fw-bold text-secondary">Medical License Number</label>
+                <input type="text" id="profile-license" class="form-control" placeholder="e.g. MC-987452-A" required>
+              </div>
+
+              <div class="mb-4">
+                <label for="profile-email" class="form-label small fw-bold text-secondary">Contact Email Address</label>
+                <input type="email" id="profile-email" class="form-control" placeholder="e.g. practitioner@rkhealth.org" required>
+              </div>
+
+              <!-- Theme Preference -->
+              <div class="mb-4">
+                <label for="settings-theme" class="form-label small fw-bold text-secondary">Application Theme</label>
+                <select id="settings-theme" class="form-select">
+                  <option value="light">Clinical Light Theme</option>
+                  <option value="dark">Clinical Dark Theme</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary px-4 shadow-sm" id="btn-save-profile">
+                <i class="fa-solid fa-circle-check me-2"></i> Update Profile Details
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- API Cloud Config -->
+        <div class="col-lg-6">
+          <div class="card glass-card border-0 p-4 h-100 shadow-sm d-flex flex-column">
+            <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-cloud-arrow-up text-primary me-2"></i>Google Sheets Sync Backend</h3>
+            
+            <p class="text-secondary small mb-3">
+              Configure your clinical persistent storage by pointing the dashboard to a deployed Google Apps Script Web App API URL. Leave empty to use local storage.
+            </p>
+
+            <div class="mb-3">
+              <label for="api-url-input" class="form-label small fw-bold text-secondary">Apps Script Deployment URL</label>
+              <input type="url" id="api-url-input" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+
+            <div class="row g-2 mb-4">
+              <div class="col-6">
+                <button type="button" class="btn btn-outline-primary w-100" id="btn-test-api">
+                  <i class="fa-solid fa-signal me-1"></i> Test Connection
+                </button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn btn-primary w-100 shadow-sm" id="btn-save-api">
+                  <i class="fa-solid fa-cloud me-1"></i> Sync & Save
+                </button>
+              </div>
+            </div>
+
+            <!-- Connection Status Box -->
+            <div class="p-3 rounded bg-light border mb-4" id="api-status-box">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="small fw-semibold text-secondary">Connection Registry:</span>
+                <span class="badge bg-secondary rounded-pill px-3" id="api-status-badge">Checking Status...</span>
+              </div>
+              <p class="small text-secondary mt-2 mb-0" id="api-status-desc">Initializing synchronization checks...</p>
+            </div>
+
+            <!-- Apps Script Deployment Code Copy Block -->
+            <div class="mt-auto">
+              <h4 class="h6 fw-bold text-dark"><i class="fa-solid fa-terminal me-2 small text-secondary"></i>Developer Sandbox Tools</h4>
+              <p class="text-secondary small mb-3">Need to reset local data or wipe database settings back to pristine defaults?</p>
+              <button class="btn btn-outline-danger btn-sm mb-3" id="btn-reset-sandbox">
+                <i class="fa-solid fa-trash-can me-1"></i> Factory Reset Local Sandbox
+              </button>
+            </div>
+
+            <!-- About & Version Info -->
+            <div class="mt-3 pt-3 border-top">
+              <h4 class="h6 fw-bold text-dark"><i class="fa-solid fa-circle-info text-secondary me-2"></i>About Application</h4>
+              <div class="d-flex justify-content-between text-secondary small py-1">
+                <span>Core System:</span>
+                <span class="fw-semibold">RK Health Operations Portal</span>
+              </div>
+              <div class="d-flex justify-content-between text-secondary small py-1">
+                <span>Version:</span>
+                <span class="fw-semibold">1.0.4 (Stable Release)</span>
+              </div>
+              <div class="d-flex justify-content-between text-secondary small py-1">
+                <span>Environment:</span>
+                <span class="fw-semibold text-success">Active Sandboxed Database</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Global Config -->
+  <script src="assets/js/config.js"></script>
+  <!-- Settings Module logic -->
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

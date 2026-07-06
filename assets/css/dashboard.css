@@ -1,0 +1,139 @@
+/* Dashboard Specific Styles */
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--card-accent, var(--primary-color));
+}
+
+.stat-card-primary { --card-accent: var(--primary-color); }
+.stat-card-secondary { --card-accent: var(--secondary-color); }
+.stat-card-success { --card-accent: var(--success-color); }
+.stat-card-warning { --card-accent: var(--warning-color); }
+
+.stat-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card-secondary .stat-card-icon {
+  background-color: rgba(13, 148, 136, 0.1);
+  color: var(--secondary-color);
+}
+.stat-card-success .stat-card-icon {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+}
+.stat-card-warning .stat-card-icon {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--warning-color);
+}
+
+.stat-card-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--dark-color);
+}
+
+.stat-card-label {
+  font-size: 0.85rem;
+  color: var(--gray-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Charts Containers */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.chart-container-sm {
+  position: relative;
+  height: 250px;
+  width: 100%;
+}
+
+/* Recent Activity & Lists */
+.activity-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.activity-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: var(--gray-muted);
+  white-space: nowrap;
+  width: 60px;
+}
+
+.activity-indicator {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.activity-indicator-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  border: 2px solid #ffffff;
+  z-index: 2;
+}
+
+.activity-indicator-line {
+  width: 2px;
+  flex-grow: 1;
+  background-color: var(--border-color);
+}
+
+.activity-content {
+  flex-grow: 1;
+}
+
+.activity-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.activity-desc {
+  font-size: 0.8rem;
+  color: var(--gray-muted);
+  margin: 0;
+}

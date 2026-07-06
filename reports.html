@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - RK Health</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Global Stylesheet -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <!-- Report Specific Stylesheet -->
+  <link href="assets/css/report.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Sidebar injected dynamically by config.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content Area -->
+    <div class="app-content">
+      <header class="content-header">
+        <div class="d-flex align-items-center gap-3">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2 class="page-title">Executive Reports</h2>
+        </div>
+      </header>
+
+      <div class="row g-4">
+        <!-- Filter Controls (Left Sidebar inside Content) -->
+        <div class="col-lg-4 d-print-none fade-in-up">
+          <div class="card glass-card border-0 p-4 report-controls">
+            <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-filter text-primary me-2"></i>Report Criteria</h3>
+            
+            <div class="mb-3">
+              <label for="report-start-date" class="form-label small fw-bold text-secondary">Start Date</label>
+              <input type="date" id="report-start-date" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label for="report-end-date" class="form-label small fw-bold text-secondary">End Date</label>
+              <input type="date" id="report-end-date" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label for="report-dept" class="form-label small fw-bold text-secondary">Department</label>
+              <select id="report-dept" class="form-select">
+                <option value="all">All Departments</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="General Medicine">General Medicine</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label for="report-status" class="form-label small fw-bold text-secondary">Status</label>
+              <select id="report-status" class="form-select">
+                <option value="all">All Statuses</option>
+                <option value="scheduled">Scheduled Only</option>
+                <option value="completed">Completed Only</option>
+                <option value="cancelled">Cancelled Only</option>
+              </select>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary" id="btn-generate-report">
+                <i class="fa-solid fa-arrows-spin me-2"></i> Compile Report
+              </button>
+              <button class="btn btn-outline-primary" id="btn-print-report" disabled>
+                <i class="fa-solid fa-file-pdf me-2"></i> Print / Export PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Sheet Preview (Right Pane) -->
+        <div class="col-lg-8 fade-in-up" style="animation-delay: 0.1s;">
+          <!-- Initially empty state overlay -->
+          <div class="card glass-card border-0 p-5 text-center d-print-none" id="report-state-initial">
+            <i class="fa-solid fa-file-chart-pie fs-1 text-primary opacity-25 mb-3 d-block"></i>
+            <h4 class="h6 fw-bold">Report Generator</h4>
+            <p class="text-secondary small max-width-300 mx-auto">
+              Select your filtering options on the left panel and click compile to view the printable sheet preview.
+            </p>
+          </div>
+
+          <!-- Printable Sheet Area -->
+          <div class="report-preview-container d-none" id="report-preview-sheet">
+            <div class="report-header-print">
+              <div>
+                <div class="report-logo-text"><i class="fa-solid fa-heart-pulse text-primary me-2"></i>RK Health</div>
+                <small class="text-secondary">Clinical Operations Analytics Report</small>
+              </div>
+              <div class="text-end">
+                <p class="mb-0 fw-semibold" id="print-user-name">Dr. Shanmuka Rao</p>
+                <small class="text-secondary" id="print-user-role">Chief Medical Officer</small>
+              </div>
+            </div>
+
+            <h3 class="h5 fw-bold text-dark mb-4 text-center">Operational Highlights Summary</h3>
+
+            <div class="report-meta-grid">
+              <div>
+                <p class="mb-1"><span class="report-meta-label">Department Scope:</span> <span id="print-meta-dept">All Departments</span></p>
+                <p class="mb-0"><span class="report-meta-label">Status Scope:</span> <span id="print-meta-status">All Statuses</span></p>
+              </div>
+              <div class="text-md-end">
+                <p class="mb-1"><span class="report-meta-label">Period:</span> <span id="print-meta-period">All Time</span></p>
+                <p class="mb-0"><span class="report-meta-label">Compiled At:</span> <span id="print-meta-compiled">07/03/2026</span></p>
+              </div>
+            </div>
+
+            <!-- Stats Block -->
+            <div class="row g-3 text-center mb-4">
+              <div class="col-3">
+                <div class="p-3 border rounded bg-light">
+                  <h4 class="h5 fw-bold mb-0 text-dark" id="print-stat-total">0</h4>
+                  <small class="text-secondary" style="font-size: 0.75rem;">Total slots</small>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="p-3 border rounded bg-light">
+                  <h4 class="h5 fw-bold mb-0 text-primary" id="print-stat-scheduled">0</h4>
+                  <small class="text-secondary" style="font-size: 0.75rem;">Scheduled</small>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="p-3 border rounded bg-light">
+                  <h4 class="h5 fw-bold mb-0 text-success" id="print-stat-completed">0</h4>
+                  <small class="text-secondary" style="font-size: 0.75rem;">Completed</small>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="p-3 border rounded bg-light">
+                  <h4 class="h5 fw-bold mb-0 text-danger" id="print-stat-cancelled">0</h4>
+                  <small class="text-secondary" style="font-size: 0.75rem;">Cancelled</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Data Table -->
+            <div class="table-responsive">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient Name</th>
+                    <th>Physician</th>
+                    <th>Specialty</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="report-table-tbody">
+                  <!-- Injected dynamically by report.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Medications Section -->
+            <h5 class="h6 fw-bold text-dark mt-4 mb-3"><i class="fa-solid fa-pills me-2 text-success"></i>Monitored Medication Records</h5>
+            <div class="table-responsive">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient Name</th>
+                    <th>Medicine</th>
+                    <th>Dosage & Frequency</th>
+                    <th>Course Period</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="report-meds-tbody">
+                  <!-- Injected dynamically by report.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- SOAP Summaries Section -->
+            <h5 class="h6 fw-bold text-dark mt-4 mb-3"><i class="fa-solid fa-brain me-2 text-info"></i>Active Clinical Visit SOAP Summaries</h5>
+            <div id="report-soap-container" class="border rounded p-3 bg-light mb-4 text-start">
+              <!-- Injected dynamically by report.js -->
+            </div>
+
+            <p class="small text-secondary italic mb-4">
+              * Confidential operations report generated from the RK Health clinical database dashboard. Verified compliance checks completed.
+            </p>
+
+            <!-- Signatures -->
+            <div class="signature-block">
+              <div class="sig-line" id="sig-compiler-title">
+                Dr. Shanmuka Rao
+                <div class="small text-secondary" style="font-weight: normal;">Authorizing Physician</div>
+              </div>
+              <div class="sig-line">
+                Date & Stamp
+              </div>
+            </div>
+
+            <div class="report-footer-print">
+              RK Health Systems Corp. &bull; 900 Medical Square Plaza, Operations Office &bull; www.rkhealth.org
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Global Config -->
+  <script src="assets/js/config.js"></script>
+  <!-- API Communications -->
+  <script src="assets/js/api.js"></script>
+  <!-- Report Module logic -->
+  <script src="assets/js/report.js"></script>
+</body>
+</html>

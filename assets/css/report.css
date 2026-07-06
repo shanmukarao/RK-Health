@@ -1,0 +1,125 @@
+/* Report Page Styles */
+
+.report-controls {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.report-preview-container {
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.report-header-print {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--dark-color);
+  margin-bottom: 2rem;
+}
+
+.report-logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.report-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.report-meta-label {
+  font-weight: 600;
+  color: var(--gray-muted);
+}
+
+.report-table {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.report-table th {
+  background-color: var(--light-color) !important;
+  color: var(--dark-color);
+  font-weight: 600;
+  padding: 0.75rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.report-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.report-footer-print {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--gray-muted);
+}
+
+.signature-block {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4rem;
+  padding: 0 2rem;
+}
+
+.sig-line {
+  border-top: 1px solid var(--dark-color);
+  width: 200px;
+  text-align: center;
+  padding-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Printable PDF Rules */
+@media print {
+  /* Hide UI elements that shouldn't be printed */
+  .app-sidebar,
+  .content-header,
+  .report-controls,
+  .btn,
+  .sidebar-overlay,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  /* Reset layout margins for standard letter/A4 printing */
+  .app-content {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .report-preview-container {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .glass-card {
+    border: none !important;
+    box-shadow: none !important;
+    background: none !important;
+    backdrop-filter: none !important;
+  }
+}
